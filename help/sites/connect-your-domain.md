@@ -27,15 +27,17 @@ In the Cloudflare dashboard, open your domain and go to **DNS** → **Records**.
 |---|---|
 | **Type** | `CNAME` |
 | **Name** | The subdomain, such as `blog`. Use `@` for the bare domain. |
-| **Target** | `cname.acme.pub` |
+| **Target** | Your site's `acme.pub` address, such as `artifact-a7k2m9x1.acme.pub` |
 | **Proxy status** | **Proxied** (the orange cloud is on) |
 | **TTL** | Auto |
 
 Click **Save**.
 
+You'll find your site's address on the **Domains** tab of the Sites page, under the site's name. Each site has its own, so point each domain at the site it should show.
+
 A CNAME works for a bare domain too: Cloudflare resolves it at the root for you (CNAME flattening), so there's nothing extra to set up.
 
-![Add a CNAME record for blog, pointing at cname.acme.pub, proxied](/img/help/sites/connect-your-domain/add-dns-record.png)
+![Add a CNAME record for blog, pointing at the site's acme.pub address, proxied](/img/help/sites/connect-your-domain/add-dns-record.png)
 
 :::caution
 Keep the orange cloud on. With the proxy off (**DNS only**, a grey cloud), visitors reach our server directly, without Cloudflare's certificate, and the connection fails.
@@ -91,7 +93,7 @@ Open `https://blog.example.com`. You should see your site. If you turned off bot
 | This domain points at us directly. | The record is **DNS only**. Turn on the orange cloud (step 1). |
 | Cloudflare is checking our certificate strictly. | The SSL/TLS mode is **Full (strict)**. Set it to **Full** for this hostname (step 2). |
 | Cloudflare's bot protection blocked our check. | Turn off Bot Fight Mode or Under Attack mode, or skip `/api_acme/.well-known/acme-site/*` in your WAF rules (step 3). |
-| Cloudflare couldn't reach our servers. | The `CNAME` record points at the wrong target. Set it to `cname.acme.pub`. |
+| Cloudflare couldn't reach our servers. | The `CNAME` record points at the wrong target. Set it to your site's `acme.pub` address (step 1). |
 | This domain doesn't reach our servers. | The record is missing, wrong, or not proxied, or the domain isn't on Cloudflare. Recheck steps 1 and 2. If you've only just added the domain to Cloudflare, wait a few minutes for its certificate and try again. |
 | That domain is connected to another of your sites. | Clear it on that site first (see below), then add it here. |
 | That domain is already in use. | Another account has connected this domain. If it's yours, contact support. |
