@@ -31,7 +31,7 @@ To add the CMS page, open **Canvas**, click **+** beside **Pages**, then **New C
 ACME.BOT doesn't create the collection or its page. Field names don't matter: you choose which field gets each value while connecting.
 
 :::tip
-The **Acme.Bot** plugin for Framer checks all of this for you. Open it from **Plugins** in your project: it lists your collections, ticks off the fields a post needs, finds the CMS page, then opens ACME.BOT with the project and collection filled in.
+The **Acme.Bot** plugin for Framer checks all of this for you. Open it from **Plugins** in your project: it lists your collections, ticks off the fields a post needs, finds the CMS page, then opens ACME.BOT with your collection already chosen.
 
 ![The Acme.Bot plugin checking a Framer project](/img/help/connectors/framer-api-key/plugin-check.png)
 :::
