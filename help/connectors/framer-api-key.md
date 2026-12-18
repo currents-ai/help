@@ -105,7 +105,7 @@ Fill in the two values from steps 5 and 6:
 | Field | What to paste |
 | --- | --- |
 | Framer Project URL | The project address, e.g. `https://framer.com/projects/Your-Site--a1b2c3d4` |
-| API Key | The key you created in step 4 |
+| API Key | The key you copied in step 5 |
 
 The API Key field is masked, so paste rather than retype. Click **Connect**. ACME.BOT opens the project to check the key.
 
