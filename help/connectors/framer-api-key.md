@@ -18,7 +18,15 @@ Your project needs a CMS collection for the posts, with:
 - a **Plain Text** field for the title (Framer's default **Title** field works),
 - a **Formatted Text** field for the article body,
 - optionally, an **Image** field for the featured image,
-- and a **CMS page** for the collection (Pages → **+** → **CMS Page**), so each post gets its own URL.
+- and a **CMS page** for the collection, so each post gets its own URL.
+
+To check the fields, open **CMS** from the main menu, pick the collection, and open the **Fields** tab. The icon beside each field shows its type.
+
+![A blog collection's fields in Framer's CMS](/img/help/connectors/framer-api-key/cms-fields.png)
+
+To add the CMS page, open **Canvas**, click **+** beside **Pages**, then **New CMS page** → your collection → **Detail page**. If the collection already has one, it's listed under **Pages** and **Detail page** is greyed out.
+
+![Adding a CMS page for the collection](/img/help/connectors/framer-api-key/cms-page.png)
 
 ACME.BOT doesn't create the collection or its page. Field names don't matter: you choose which field gets each value while connecting.
 
@@ -142,6 +150,6 @@ Click **Save Connector**.
 - **The URL is a branch, or not a project URL.** Use the main project's address from the editor, starting with `https://framer.com/projects/`.
 - **"This collection needs a field for …".** The collection is missing a Plain Text or Formatted Text field a post needs. Add it in Framer, then click **Re-check**.
 - **The test item couldn't be added.** The key can read the project but not write to it. Create the key from an account that can edit the project.
-- **Posts have no URL.** The collection has no CMS page. Add one (Pages → **+** → **CMS Page**) and republish.
+- **Posts have no URL.** The collection has no CMS page. Add one (Pages → **+** → **New CMS page** → your collection → **Detail page**) and republish.
 
 Framer's settings change from release to release. The labels here may shift, but the path (Settings → General → API keys → Add) stays the same.
