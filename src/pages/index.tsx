@@ -14,7 +14,7 @@ const PLATFORMS = [
 ];
 
 const STEPS = [
-  ["Create a connector", "In ACME.BOT, open Resources, then Connectors, and click Create Connector."],
+  ["Create a connector", "In ACME.BOT, open Connectors and click Create Connector."],
   ["Link your site", "Pick your platform, then install the plugin or paste the key it gives you."],
   ["Name it and save", "Your site shows up in the Connectors list, ready to publish to."],
 ];
