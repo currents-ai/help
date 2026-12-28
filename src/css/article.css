@@ -13,6 +13,8 @@ nav.theme-doc-breadcrumbs { margin-block: 0.75rem 1.75rem; }
 .markdown p { margin-bottom: 1.35em; }
 
 /* Headings */
+/* Fill the line: "balance" (base.css) breaks long headings early and leaves the right side empty */
+.markdown :is(h1, h2, h3) { text-wrap: wrap; }
 .markdown h1 { line-height: 1.08; margin-bottom: 1.1rem; }
 .markdown > h2 { line-height: 1.2; margin: 4rem 0 1.25rem; padding-top: 1.5rem; border-top: var(--acme-divider); }
 .markdown > h3 { line-height: 1.35; margin: 2.5rem 0 0.75rem; }
