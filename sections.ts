@@ -40,6 +40,7 @@ export const sections: Section[] = [
     folderCards: {
       connectors: { title: "Connectors", text: "Connect the site you publish to.", icon: "plug" },
       "users-and-permission": { title: "Users and permissions", text: "Invite your team and control access.", icon: "users" },
+      "free-tools": { title: "Free tools", text: "Check any website without an account.", icon: "page" },
     },
   },
   {
