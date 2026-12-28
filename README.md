@@ -1,6 +1,26 @@
 
 
 -------
+# Docs sections and themes
+
+| To change | Edit |
+|---|---|
+| Which sections exist, their menu names, home page cards and themes | `sections.ts` |
+| A theme's colours, fonts, text size, corners and line thickness | `src/css/themes/<name>.css` |
+| How articles look in every theme | `src/css/article.css` |
+| Top menu, side menu, page contents and footer styles | `src/css/layout.css` |
+| Cards, buttons and walkthrough steps | `src/css/components.css` |
+| Home page | `src/pages/index.tsx` and `src/css/home.css` |
+
+**Add a section:** make a folder with an `index.md` (`slug: /`), then add an entry to `sections.ts`. The menu, footer and home page card follow.
+
+**Add a theme:** copy a file in `src/css/themes/`, change the name in its selectors, import it in `src/css/custom.css`, and add the name to `Theme` in `sections.ts`.
+
+**In any `.md` page:** `### 1. Title` becomes a numbered step. A list of `- **Time:** ...` items right after the first paragraph becomes a summary box. `<SectionCards />` lists the section's pages.
+
+If a new file in `src/theme/` has no effect, run `npm run clear` and restart.
+
+-------
 # Video to Documentation Workflow
 
 Quick workflow to generate documentation from screen recordings using AI and ffmpeg.

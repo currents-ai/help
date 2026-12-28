@@ -1,6 +1,11 @@
 import { themes as prismThemes } from "prism-react-renderer";
 import type { Config } from "@docusaurus/types";
 import type * as Preset from "@docusaurus/preset-classic";
+import { sections } from "./sections";
+
+// The preset builds the main section; each other one is a docs plugin of its own.
+const mainSection = sections.find((section) => section.id === "default");
+const otherSections = sections.filter((section) => section !== mainSection);
 
 const config: Config = {
   title: "Acme Bot Documentation",
@@ -35,8 +40,8 @@ const config: Config = {
       "classic",
       {
         docs: {
-          path: "help",
-          routeBasePath: "/",
+          path: mainSection.folder,
+          routeBasePath: mainSection.path,
           sidebarPath: "./sidebars.ts",
           // Please change this to your repo.
           // Remove this to remove the "edit this page" links.
@@ -66,24 +71,15 @@ const config: Config = {
   ],
 
   plugins: [
-    [
+    ...otherSections.map((section) => [
       "@docusaurus/plugin-content-docs",
       {
-        id: "walkthroughs",
-        path: "walkthroughs",
-        routeBasePath: "walkthroughs",
-        sidebarPath: "./sidebarsWalkthroughs.ts",
+        id: section.id,
+        path: section.folder,
+        routeBasePath: section.path,
+        sidebarPath: "./sidebars.ts",
       },
-    ],
-    [
-      "@docusaurus/plugin-content-docs",
-      {
-        id: "seo-audit",
-        path: "seo-audit",
-        routeBasePath: "seo-audit",
-        sidebarPath: "./sidebarsSeoAudit.ts",
-      },
-    ],
+    ]),
     async function myPlugin(context, options) {
       return {
         name: "docusaurus-tailwindcss",
@@ -113,26 +109,13 @@ const config: Config = {
         target: "_self",
       },
       items: [
-        {
+        ...sections.map((section) => ({
           type: "docSidebar",
-          sidebarId: "helpSidebar",
-          label: "Help",
-          position: "left",
-        },
-        {
-          type: "docSidebar",
-          docsPluginId: "walkthroughs",
-          sidebarId: "walkthroughsSidebar",
-          label: "Walkthroughs",
-          position: "left",
-        },
-        {
-          type: "docSidebar",
-          docsPluginId: "seo-audit",
-          sidebarId: "seoAuditSidebar",
-          label: "SEO Audit",
-          position: "left",
-        },
+          docsPluginId: section.id,
+          sidebarId: "docs",
+          label: section.label,
+          position: "left" as const,
+        })),
         {
           href: "https://acme.bot/login",
           label: "Login",
@@ -140,51 +123,43 @@ const config: Config = {
           target: "_self",
           className: "navbar-login",
         },
+        {
+          href: "https://acme.bot/login?signup=true",
+          label: "Sign up",
+          position: "right",
+          target: "_self",
+          className: "navbar-signup",
+        },
       ],
     },
     footer: {
-      //style: 'dark',
-      //links: [
-      //  {
-      //    title: 'Docs',
-      //    items: [
-      //      {
-      //        label: 'Tutorial',
-      //        to: '/docs/intro',
-      //      },
-      //    ],
-      //  },
-      //  {
-      //    title: 'Community',
-      //    items: [
-      //      {
-      //        label: 'Stack Overflow',
-      //        href: 'https://stackoverflow.com/questions/tagged/docusaurus',
-      //      },
-      //      {
-      //        label: 'Discord',
-      //        href: 'https://discordapp.com/invite/docusaurus',
-      //      },
-      //      {
-      //        label: 'Twitter',
-      //        href: 'https://twitter.com/docusaurus',
-      //      },
-      //    ],
-      //  },
-      //  {
-      //    title: 'More',
-      //    items: [
-      //      {
-      //        label: 'Blog',
-      //        to: '/blog',
-      //      },
-      //      {
-      //        label: 'GitHub',
-      //        href: 'https://github.com/facebook/docusaurus',
-      //      },
-      //    ],
-      //  },
-      //],
+      links: [
+        {
+          title: "Docs",
+          items: [
+            { label: "Connectors", to: "/connectors" },
+            { label: "Users and permissions", to: "/users-and-permission" },
+            ...otherSections.map((section) => ({ label: section.label, to: `/${section.path}` })),
+          ],
+        },
+        {
+          title: "Product",
+          items: [
+            { label: "ACME.BOT", href: "https://acme.bot", target: "_self" },
+            { label: "Pricing", href: "https://acme.bot/pricing", target: "_self" },
+            { label: "Free tools", href: "https://acme.bot/tools", target: "_self" },
+            { label: "Blog", href: "https://acme.bot/blog", target: "_self" },
+          ],
+        },
+        {
+          title: "Get help",
+          items: [
+            { label: "Contact", href: "https://acme.bot/contact", target: "_self" },
+            { label: "human@acme.bot", href: "mailto:human@acme.bot" },
+            { label: "Discord", href: "https://discord.gg/3mCqnPcz6M" },
+          ],
+        },
+      ],
       copyright: `Copyright © ${new Date().getFullYear()} FreeText AI Pte. Ltd. All rights reserved.`,
     },
     prism: {

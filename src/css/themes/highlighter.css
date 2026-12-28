@@ -1,0 +1,46 @@
+/* Highlighter: warm paper, yellow fills, round corners. The acme.bot/seo-audit look. */
+
+[data-docs-theme="highlighter"] {
+  /* Colours */
+  --acme-paper: #f6f5ef;
+  --acme-card: #ffffff;
+  --acme-ink: #0c0d0b;
+  --acme-ink-soft: #55574e;
+  --acme-line: #0c0d0b;
+  --acme-line-soft: #d9d8cf;
+  --acme-link: #7a5c00;
+  --acme-pop: #7a5c00;
+  --acme-button: #feed01;
+  --acme-button-ink: #0c0d0b;
+  --acme-selected: #feed01;
+  --acme-selected-ink: #0c0d0b;
+  --acme-hover: #ecebe3;
+
+  /* Corners and lines */
+  --acme-radius: 10px;
+  --acme-rule: 1px solid var(--acme-line);
+  --acme-divider: 1px solid var(--acme-line-soft);
+
+  /* Type. To try another reading font, change --acme-font-body here only. */
+  --acme-font-body: "JetBrains Mono Variable", ui-monospace, monospace;
+  --acme-font-heading: var(--acme-font-body);
+  --acme-font-code: "JetBrains Mono Variable", ui-monospace, monospace;
+  --acme-text-size: 16px;
+  --acme-text-line: 1.7;
+  --acme-heading-weight: 800;
+  --acme-heading-tracking: -0.035em;
+}
+
+/* Dark mode: only what changes */
+[data-theme="dark"][data-docs-theme="highlighter"],
+[data-theme="dark"] [data-docs-theme="highlighter"] {
+  --acme-paper: #0c0d0b;
+  --acme-card: #151713;
+  --acme-ink: #f3f2ec;
+  --acme-ink-soft: #a3a59b;
+  --acme-line: #f6f5ef;
+  --acme-line-soft: #2a2d27;
+  --acme-link: #feed01;
+  --acme-pop: #feed01;
+  --acme-hover: #2a2d27;
+}

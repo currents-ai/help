@@ -1,0 +1,42 @@
+/* Around the article: top menu, footer, side menu, page contents. */
+
+/* Top menu */
+.navbar { border-bottom: var(--acme-divider); }
+.navbar__link { font-weight: 700; font-size: 0.93rem; }
+.navbar__link--active { color: var(--acme-ink); text-decoration: underline; text-decoration-color: var(--acme-pop); text-decoration-thickness: 3px; text-underline-offset: 8px; }
+.navbar-login, .navbar-signup { border: var(--acme-rule); border-radius: 999px; font-weight: 700; padding: 0.3rem 1rem; margin-right: 0.5rem; }
+.navbar-signup { background: var(--acme-button); color: var(--acme-button-ink); }
+.navbar-signup:hover { background: var(--acme-pop); border-color: var(--acme-pop); color: var(--acme-paper); }
+.navbar-login:hover { border-color: var(--acme-pop); }
+.navbar-login svg, .navbar-signup svg { display: none; }
+/* In the phone menu these are list rows, not pills. */
+.menu__link.navbar-login, .menu__link.navbar-signup { justify-content: center; margin: 0.75rem 0 0; }
+.navbar .DocSearch-Button { border: var(--acme-rule); background: var(--acme-card); }
+.DocSearch-Button-Placeholder { font-family: var(--ifm-font-family-base); font-size: 0.85rem; }
+
+.footer { border-top: var(--acme-divider); padding: 0; }
+.footer > .container { max-width: none; padding: 0 clamp(0.25rem, 3vw, 2.5rem); }
+.footer__links { margin: 0; padding: 2.5rem 1rem; }
+.footer__title { color: var(--acme-link); font-size: 0.8rem; letter-spacing: 0.12em; text-transform: lowercase; }
+.footer__link-item { color: var(--acme-ink); font-size: 0.87rem; }
+.footer__link-item:hover { color: var(--acme-pop); }
+.footer__link-item svg { display: none; }
+.footer__bottom { border-top: 1px solid var(--acme-line-soft); padding: 1.25rem; }
+.footer__copyright { font-size: 0.75rem; color: var(--acme-ink-soft); }
+
+/* Side menu */
+.menu { font-size: 0.9rem; }
+.theme-doc-sidebar-container { border-right: var(--acme-divider) !important; }
+.menu__link { border-radius: var(--acme-radius); }
+.menu__link:hover { color: var(--acme-ink); }
+.menu__list .menu__list { margin-left: 0.75rem; padding-left: 0; border-left: 1px solid var(--acme-line-soft); }
+.menu__list .menu__list .menu__link { border-radius: 0 var(--acme-radius) var(--acme-radius) 0; }
+.menu__link--active:not(.menu__link--sublist),
+.menu__link--active:not(.menu__link--sublist):hover { background: var(--acme-selected); color: var(--acme-selected-ink); font-weight: 700; }
+.menu__link--sublist { font-weight: 700; color: var(--acme-ink); }
+
+/* On this page */
+.table-of-contents { border-left: var(--acme-divider); font-size: 0.8rem; }
+.table-of-contents::before { content: "on this page"; display: block; padding: 0 0 0.5rem var(--ifm-toc-padding-horizontal); color: var(--acme-link); font-weight: 700; letter-spacing: 0.12em; }
+.table-of-contents__left-border { border-left: var(--acme-divider); }
+.table-of-contents__link--active { color: var(--acme-pop); font-weight: 700; }

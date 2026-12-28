@@ -1,0 +1,50 @@
+/* Stark: black on white, square corners. The main acme.bot look, and the default. */
+
+[data-docs-theme="stark"] {
+  /* Colours */
+  --acme-paper: #ffffff;
+  --acme-card: #ffffff;
+  --acme-ink: #000000;
+  --acme-ink-soft: #3f3f46;
+  --acme-line: #000000;
+  --acme-line-soft: #d4d4d8;
+  --acme-link: #0f7a94;
+  --acme-pop: #b8358c;
+  --acme-button: #000000;
+  --acme-button-ink: #ffffff;
+  --acme-selected: #000000;
+  --acme-selected-ink: #ffffff;
+  --acme-hover: #f8ebf4;
+
+  /* Corners and lines */
+  --acme-radius: 0px;
+  --acme-rule: 1.5px solid var(--acme-line);
+  --acme-divider: var(--acme-rule); /* between page sections */
+
+  /* Type. To try another reading font, change --acme-font-body here only. */
+  --acme-font-body: "JetBrains Mono Variable", ui-monospace, monospace;
+  --acme-font-heading: var(--acme-font-body);
+  --acme-font-code: "JetBrains Mono Variable", ui-monospace, monospace;
+  --acme-text-size: 16px;
+  --acme-text-line: 1.7;
+  --acme-heading-weight: 800;
+  --acme-heading-tracking: -0.035em;
+}
+
+/* Dark mode: only what changes */
+[data-theme="dark"][data-docs-theme="stark"],
+[data-theme="dark"] [data-docs-theme="stark"] {
+  --acme-paper: #000000;
+  --acme-card: #000000;
+  --acme-ink: #ffffff;
+  --acme-ink-soft: #e4e4e7;
+  --acme-line: #ffffff;
+  --acme-line-soft: #3f3f46;
+  --acme-link: #5cc6df;
+  --acme-pop: #e67fc8;
+  --acme-button: #ffffff;
+  --acme-button-ink: #000000;
+  --acme-selected: #ffffff;
+  --acme-selected-ink: #000000;
+  --acme-hover: #2a1a26;
+}
