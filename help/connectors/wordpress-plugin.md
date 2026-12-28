@@ -2,6 +2,7 @@
 sidebar_position: 2
 slug: /wordpress-plugin
 title: Wordpress Plugin
+covers: [CONN-007]
 ---
 
 # Connect Your WordPress Site via Plugin

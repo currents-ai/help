@@ -1,6 +1,11 @@
 
 
 -------
+# Writing docs
+
+Read [STYLE.md](STYLE.md) first. `docs-release.json` names the last ACME.BOT release these pages describe.
+
+-------
 # Docs sections and themes
 
 | To change | Edit |

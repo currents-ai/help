@@ -2,6 +2,7 @@
 sidebar_position: 1
 slug: /manage-users-and-permissions-for-agents
 title: Manage Users and Permissions for Agents
+covers: [TEAM-001, TEAM-002, TEAM-003, TEAM-007, TEAM-017]
 ---
 
 # Manage Users and Permissions for Agents

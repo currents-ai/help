@@ -2,6 +2,7 @@
 sidebar_position: 1
 slug: /how-to-create-shopify-api-key
 title: Shopify
+covers: [CONN-005]
 ---
 # Connect your Shopify blog to ACME.BOT
 

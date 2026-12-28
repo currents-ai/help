@@ -2,6 +2,7 @@
 sidebar_position: 2
 slug: /wordpress-application-password
 title: Wordpress Application Password
+covers: [CONN-001, CONN-010, CONN-011]
 ---
 # Connect to WordPress via Application Password
 
