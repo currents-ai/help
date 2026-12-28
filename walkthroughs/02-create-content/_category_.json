@@ -1,0 +1,10 @@
+{
+  "label": "Create content",
+  "position": 2,
+  "collapsed": true,
+  "link": {
+    "type": "generated-index",
+    "slug": "/create-content",
+    "description": "Demo overview for create content."
+  }
+}

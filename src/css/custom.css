@@ -1,71 +1,203 @@
-/**
- * Any CSS included here will be global. The classic template
- * bundles Infima by default. Infima is a CSS framework designed to
- * work well for content-centric websites.
- */
+@import "@fontsource-variable/jetbrains-mono";
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* You can override the default Infima variables here. */
+/* Brand colors, copied from acme.bot's own themes: "stark" for the main site,
+   "highlighter" for SEO Audit. Everything below reads these names. */
 :root {
-  --ifm-color-primary: theme(colors.blue.600);
-  --ifm-color-primary-dark: theme(colors.blue.700);
-  --ifm-color-primary-darker: theme(colors.blue.800);
-  --ifm-color-primary-darkest: theme(colors.blue.900);
-  --ifm-color-primary-light: theme(colors.blue.500);
-  --ifm-color-primary-lighter: theme(colors.blue.400);
-  --ifm-color-primary-lightest: theme(colors.blue.300);
+  --acme-paper: #ffffff;
+  --acme-card: #ffffff;
+  --acme-ink: #000000;
+  --acme-ink-soft: #3f3f46;
+  --acme-line: #000000;
+  --acme-line-soft: #d4d4d8;
+  --acme-link: #0f7a94;
+  --acme-pop: #b8358c;
+  --acme-button: #000000;
+  --acme-button-ink: #ffffff;
+  --acme-selected: #000000;
+  --acme-selected-ink: #ffffff;
+  --acme-hover: #f8ebf4;
+  --acme-radius: 0px;
+}
+html[data-theme="dark"] {
+  --acme-paper: #000000;
+  --acme-card: #000000;
+  --acme-ink: #ffffff;
+  --acme-ink-soft: #e4e4e7;
+  --acme-line: #ffffff;
+  --acme-line-soft: #3f3f46;
+  --acme-link: #5cc6df;
+  --acme-pop: #e67fc8;
+  --acme-button: #ffffff;
+  --acme-button-ink: #000000;
+  --acme-selected: #ffffff;
+  --acme-selected-ink: #000000;
+  --acme-hover: #2a1a26;
+}
+/* Docusaurus puts the docs section's id on <html>. */
+html.plugin-id-seo-audit {
+  --acme-paper: #f6f5ef;
+  --acme-card: #ffffff;
+  --acme-ink: #0c0d0b;
+  --acme-ink-soft: #55574e;
+  --acme-line: #0c0d0b;
+  --acme-line-soft: #d9d8cf;
+  --acme-link: #7a5c00;
+  --acme-pop: #7a5c00;
+  --acme-button: #feed01;
+  --acme-button-ink: #0c0d0b;
+  --acme-selected: #feed01;
+  --acme-selected-ink: #0c0d0b;
+  --acme-hover: #ecebe3;
+  --acme-radius: 10px;
+}
+html[data-theme="dark"].plugin-id-seo-audit {
+  --acme-paper: #0c0d0b;
+  --acme-card: #151713;
+  --acme-ink: #f3f2ec;
+  --acme-ink-soft: #a3a59b;
+  --acme-line: #f6f5ef;
+  --acme-line-soft: #2a2d27;
+  --acme-link: #feed01;
+  --acme-pop: #feed01;
+  --acme-hover: #2a2d27;
+}
+
+/* Docusaurus's own settings, pointed at the brand. */
+html:root {
+  --ifm-font-family-base: "JetBrains Mono Variable", ui-monospace, monospace;
+  --ifm-font-family-monospace: var(--ifm-font-family-base);
+  --ifm-font-size-base: 15px;
+  --ifm-line-height-base: 1.7;
+  --ifm-heading-font-weight: 800;
+  --ifm-heading-color: var(--acme-ink);
+  --ifm-h1-font-size: 2.4rem;
+  --ifm-h2-font-size: 1.5rem;
+  --ifm-h3-font-size: 1.15rem;
   --ifm-code-font-size: 95%;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
-  --ifm-footer-padding-horizontal: 0 !important;
-  --ifm-container-width: 1280px !important;
-  --ifm-footer-background-color: theme(colors.white);
-  /* --ifm-navbar-background-color: theme(colors.zinc.600); */
-  --ifm-menu-color-background-active: theme(colors.zinc.100);
-  --ifm-toc-border-color: theme(colors.zinc.200) !important;
+  --ifm-container-width: 1280px;
+  --ifm-global-radius: var(--acme-radius);
+  --ifm-code-border-radius: var(--acme-radius);
+
+  --ifm-background-color: var(--acme-paper);
+  --ifm-background-surface-color: var(--acme-paper);
+  --ifm-font-color-base: var(--acme-ink);
+  --ifm-color-primary: var(--acme-link);
+  --ifm-color-primary-dark: var(--acme-link);
+  --ifm-color-primary-darker: var(--acme-link);
+  --ifm-color-primary-darkest: var(--acme-link);
+  --ifm-color-primary-light: var(--acme-link);
+  --ifm-color-primary-lighter: var(--acme-link);
+  --ifm-color-primary-lightest: var(--acme-link);
+
+  --ifm-navbar-background-color: var(--acme-paper);
+  --ifm-navbar-shadow: none;
+  --ifm-navbar-height: 4.5rem;
+  --ifm-navbar-link-color: var(--acme-ink);
+  --ifm-navbar-link-hover-color: var(--acme-pop);
+  --ifm-footer-background-color: var(--acme-paper);
+  --ifm-menu-color: var(--acme-ink-soft);
+  --ifm-menu-color-active: var(--acme-ink);
+  --ifm-menu-color-background-hover: var(--acme-hover);
+  --ifm-menu-color-background-active: var(--acme-hover);
+  --ifm-toc-border-color: var(--acme-line-soft);
+  --ifm-pagination-nav-border-radius: var(--acme-radius);
+  --ifm-breadcrumb-color-active: var(--acme-ink);
+  --ifm-breadcrumb-item-background-active: transparent;
+  --docusaurus-highlighted-code-line-bg: rgba(127, 127, 127, 0.25);
+  --docsearch-searchbox-background: var(--acme-card);
 }
 
-/* For readability concerns, you should choose a lighter palette in dark mode. */
-[data-theme="dark"] {
-  --ifm-color-primary: theme(colors.blue.600);
-  --ifm-color-primary-dark: theme(colors.blue.700);
-  --ifm-color-primary-darker: theme(colors.blue.800);
-  --ifm-color-primary-darkest: theme(colors.blue.900);
-  --ifm-color-primary-light: theme(colors.blue.500);
-  --ifm-color-primary-lighter: theme(colors.blue.400);
-  --ifm-color-primary-lightest: theme(colors.blue.300);
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
-  --ifm-background-color: theme(colors.zinc.950) !important;
-  --ifm-footer-background-color: theme(colors.zinc.900);
-  --ifm-navbar-background-color: theme(colors.zinc.900);
-  --ifm-menu-color-background-active: theme(colors.zinc.900);
-  --ifm-toc-border-color: theme(colors.zinc.800) !important;
+h1, h2 { letter-spacing: -0.035em; text-wrap: balance; }
+:focus-visible { outline: 2px solid var(--acme-pop); outline-offset: 2px; }
+
+/* Top menu */
+.navbar { border-bottom: 1px solid var(--acme-line); }
+.navbar__link { font-weight: 700; font-size: 0.93rem; }
+.navbar__link--active { color: var(--acme-ink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.navbar-login { border: 1px solid var(--acme-line); border-radius: 999px; font-weight: 500; padding: 0.3rem 1rem; margin-right: 0.5rem; }
+.navbar-login svg { display: none; }
+.navbar .DocSearch-Button { border: 1px solid var(--acme-line); background: var(--acme-card); }
+.footer { border-top: 1px solid var(--acme-line); padding: 1.5rem 0; }
+.footer__copyright { font-size: 0.75rem; }
+
+/* Side menu */
+.menu { font-size: 0.9rem; }
+.menu__link { border-radius: var(--acme-radius); }
+.menu__link--active:not(.menu__link--sublist) { background: var(--acme-selected); color: var(--acme-selected-ink); font-weight: 700; }
+.menu__link--active:not(.menu__link--sublist):hover { background: var(--acme-selected); color: var(--acme-selected-ink); }
+.menu__link--sublist { font-weight: 700; }
+
+/* Content */
+.markdown a { text-decoration: underline; text-underline-offset: 3px; }
+.markdown a.acme-button, .markdown a.hash-link { text-decoration: none; }
+.markdown img { border: 1px solid var(--acme-line); border-radius: var(--acme-radius); margin: 0.5rem 0; }
+.markdown video { width: 100%; height: auto; border: 1px solid var(--acme-line); }
+.alert { background: var(--acme-card); color: var(--acme-ink); border: 1px solid var(--acme-line); border-left-width: 6px; box-shadow: none; }
+.card { background: var(--acme-card); border: 1px solid var(--acme-line); box-shadow: none; }
+.card:hover, .pagination-nav__link:hover { background: var(--acme-hover); border-color: var(--acme-line); }
+.pagination-nav__link { border: 1px solid var(--acme-line); }
+
+.acme-button {
+  display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.6rem 1.3rem;
+  border: 1px solid var(--acme-line); border-radius: 999px;
+  background: var(--acme-button); color: var(--acme-button-ink); font-weight: 700;
+}
+.acme-button:hover { background: var(--acme-pop); color: var(--acme-paper); text-decoration: none; }
+
+/* Walkthrough: summary box under the title */
+.walkthrough-intro { display: grid; grid-template-columns: 1fr auto; gap: 1rem 2rem; align-items: center; border: 1px solid var(--acme-line); border-radius: var(--acme-radius); background: var(--acme-card); padding: 1.25rem 1.5rem; margin: 1.5rem 0 2.5rem; }
+.walkthrough-intro dl { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; margin: 0; }
+.walkthrough-intro dt { color: var(--acme-ink-soft); font-size: 0.8rem; font-weight: 500; }
+.walkthrough-intro dd { margin: 0; font-weight: 700; }
+
+/* Walkthrough: each ## heading inside <Steps> becomes a numbered step */
+.steps { counter-reset: step; position: relative; padding-left: 3.75rem; margin: 2rem 0; }
+.steps::before { content: ""; position: absolute; left: 1.2rem; top: 0.5rem; bottom: 0; border-left: 1px solid var(--acme-line); }
+.steps > h2 { counter-increment: step; position: relative; font-size: 1.25rem; line-height: 1.5; margin: 3rem 0 0.75rem; }
+.steps > h2:first-child { margin-top: 0; }
+.steps > h2::before {
+  content: counter(step); position: absolute; left: -3.75rem; top: -0.3rem;
+  width: 2.4rem; height: 2.4rem; display: grid; place-items: center; font-size: 1rem; letter-spacing: 0;
+  background: var(--acme-button); color: var(--acme-button-ink); border: 1px solid var(--acme-line); border-radius: 999px;
+}
+@media (max-width: 600px) {
+  .walkthrough-intro { grid-template-columns: 1fr; justify-items: start; }
+  .steps { padding-left: 0; }
+  .steps::before { display: none; }
+  .steps > h2 { padding-left: 3.1rem; }
+  .steps > h2::before { left: 0; }
 }
 
-video {
-  @apply w-full h-auto shadow-2xl my-5;
+/* Home page */
+.home { max-width: 1104px; margin: 0 auto; padding: 5rem 1.25rem 4rem; }
+.home-hero { text-align: center; margin-bottom: 4.5rem; }
+.home-hero h1 { font-size: clamp(2.2rem, 6vw, 3.9rem); line-height: 1.05; margin: 0 0 1.25rem; }
+.home-hero h1 em { font-style: normal; color: var(--acme-pop); }
+.home-hero p { color: var(--acme-ink-soft); font-size: 1.15rem; max-width: 36rem; margin: 0 auto 2rem; }
+.home-search {
+  display: flex; align-items: center; gap: 0.75rem; width: 100%; max-width: 36rem; margin: 0 auto; padding: 1rem 1.5rem;
+  border: 1px solid var(--acme-link); border-radius: 999px; background: var(--acme-card); color: var(--acme-ink-soft);
+  font: inherit; text-align: left; cursor: pointer; box-shadow: 0 14px 28px -14px var(--acme-link);
 }
-
-/* image styles for markdown images */
-.img_node_modules-\@docusaurus-theme-classic-lib-theme-MDXComponents-Img-styles-module {
-    @apply border-2 border-black shadow-2xl my-5;
+.home-search svg { width: 1.25rem; flex: none; color: var(--acme-link); }
+.home h2 { font-size: 1.6rem; margin: 0 0 1.25rem; }
+.home-sections { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-bottom: 4rem; }
+.home-card { display: grid; grid-template-columns: auto 1fr; gap: 0 1.1rem; padding: 1.5rem; border: 1px solid var(--acme-line); color: var(--acme-ink); }
+.home-card:hover { background: var(--acme-hover); color: var(--acme-ink); text-decoration: none; }
+.home-card svg { width: 2rem; height: 2rem; grid-row: span 3; color: var(--acme-link); }
+.home-card strong { font-size: 1.1rem; }
+.home-card span { color: var(--acme-ink-soft); }
+.home-card small { color: var(--acme-ink-soft); margin-top: 0.5rem; }
+.home-guides { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 1rem; border-top: 1px solid var(--acme-line); }
+.home-guides li { break-inside: avoid; border-bottom: 1px solid var(--acme-line-soft); }
+.home-guides a { display: flex; justify-content: space-between; gap: 1rem; padding: 0.9rem 0.25rem; color: var(--acme-ink); font-weight: 500; }
+.home-guides a:hover { color: var(--acme-pop); text-decoration: none; }
+@media (max-width: 760px) {
+  .home { padding-top: 3rem; }
+  .home-sections { grid-template-columns: 1fr; }
+  .home-guides { columns: 1; }
 }
-
-
-html[data-theme="dark"] .navbar .navbar__logo {
-  content: url(/img/logo-white.svg);
-}
-
-.landingContainer {
-  @apply max-w-7xl w-full sm:w-[95%] mx-auto sm:px-0  bg-transparent px-3 lg:px-0;
-}
-.card {
-  @apply bg-zinc-100 dark:bg-zinc-900;
-}
-
-.footer__copyright {
-  @apply text-xs !important;
-}
-

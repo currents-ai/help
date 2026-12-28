@@ -66,6 +66,24 @@ const config: Config = {
   ],
 
   plugins: [
+    [
+      "@docusaurus/plugin-content-docs",
+      {
+        id: "walkthroughs",
+        path: "walkthroughs",
+        routeBasePath: "walkthroughs",
+        sidebarPath: "./sidebarsWalkthroughs.ts",
+      },
+    ],
+    [
+      "@docusaurus/plugin-content-docs",
+      {
+        id: "seo-audit",
+        path: "seo-audit",
+        routeBasePath: "seo-audit",
+        sidebarPath: "./sidebarsSeoAudit.ts",
+      },
+    ],
     async function myPlugin(context, options) {
       return {
         name: "docusaurus-tailwindcss",
@@ -90,9 +108,39 @@ const config: Config = {
       logo: {
         alt: "Acme Bot Logo",
         src: "img/logo.svg",
+        srcDark: "img/logo-white.svg",
         href: "https://acme.bot",
         target: "_self",
       },
+      items: [
+        {
+          type: "docSidebar",
+          sidebarId: "helpSidebar",
+          label: "Help",
+          position: "left",
+        },
+        {
+          type: "docSidebar",
+          docsPluginId: "walkthroughs",
+          sidebarId: "walkthroughsSidebar",
+          label: "Walkthroughs",
+          position: "left",
+        },
+        {
+          type: "docSidebar",
+          docsPluginId: "seo-audit",
+          sidebarId: "seoAuditSidebar",
+          label: "SEO Audit",
+          position: "left",
+        },
+        {
+          href: "https://acme.bot/login",
+          label: "Login",
+          position: "right",
+          target: "_self",
+          className: "navbar-login",
+        },
+      ],
     },
     footer: {
       //style: 'dark',
