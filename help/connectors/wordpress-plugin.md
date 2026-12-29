@@ -38,7 +38,7 @@ Type the address of your site under **Website**, then click **Install Plugin in 
 
 ### 4. Install the plugin
 
-Click **Install Now**.
+Click **Install Now**. You may see a warning that the plugin hasn't been tested with your version of WordPress. We connected a site running WordPress 7.2 without problems.
 
 ![The plugin's page in WordPress, with the Install Now button](/img/help/connectors/wordpress-plugin/step-5.png)
 
@@ -50,7 +50,7 @@ When the button changes to **Activate**, click it.
 
 ### 6. Connect it to your account
 
-The plugin's settings open. Click **CONNECT TO ACME BOT**. You go back to ACME.BOT.
+The plugin's settings open. Click **CONNECT TO ACME BOT**. You go back to ACME.BOT. Log in if it asks.
 
 ![The plugin's settings, with the CONNECT TO ACME BOT button](/img/help/connectors/wordpress-plugin/step-7.png)
 
@@ -58,14 +58,16 @@ The plugin's settings open. Click **CONNECT TO ACME BOT**. You go back to ACME.B
 
 ### 7. Name the connector and save it
 
-If you see a **Validate** button, click it. Then type a name you'll recognize under **Connector Name**, and click **Save Connector**.
+Type a name you'll recognize under **Connector Name**, and click **Save Connector**.
 
 Your site is now in the Connectors list.
 
 ## When it goes wrong
 
 - **A page on wordpress.org opens instead of your site.** ACME.BOT couldn't reach your site. Check the address you typed. If it's right, search for the ACME.BOT plugin under **Plugins**, **Add New** in WordPress and install it there.
-- **There's no Install Now button.** Your WordPress login can't install plugins. Ask the site's administrator, or [use an application password](/wordpress-application-password).
+- **"Sorry, you are not allowed to access this page."** Your WordPress login can't install plugins. Ask the site's administrator, or [use an application password](/wordpress-application-password).
+- **The button says Active and you can't click it.** The plugin is already installed. In WordPress, open **Settings**, **Acme Bot**, and click **CONNECT TO ACME BOT** or **RECONNECT TO ACME BOT**.
+- **ACME.BOT asks you to set up a content agent.** Your account is new. Enter your website and click **Create agent**. Then, in WordPress, open **Settings**, **Acme Bot**, and click **RECONNECT TO ACME BOT**.
 - **"Failed to validate the details. Please try again!"** Check that the plugin is active in WordPress, then start again from step 1.
 
 ## What to do next
