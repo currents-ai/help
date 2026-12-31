@@ -11,8 +11,23 @@
 .navbar-login svg, .navbar-signup svg { display: none; }
 /* In the phone menu these are list rows, not pills. */
 .menu__link.navbar-login, .menu__link.navbar-signup { justify-content: center; margin: 0.75rem 0 0; }
-.navbar .DocSearch-Button { border: var(--acme-rule); background: var(--acme-card); }
-.DocSearch-Button-Placeholder { font-family: var(--ifm-font-family-base); font-size: 0.85rem; }
+
+/* Search box and its results */
+.navbar__search {
+  --search-local-modal-background: var(--acme-card);
+  --search-local-modal-shadow: 0 14px 28px -14px var(--acme-link);
+  --search-local-hit-background: var(--acme-card);
+  --search-local-hit-shadow: none;
+  --search-local-hit-color: var(--acme-ink);
+  --search-local-hit-active-color: var(--acme-paper);
+  --search-local-highlight-color: var(--acme-link);
+  --search-local-muted-color: var(--acme-ink-soft);
+}
+.navbar__search-input { border: var(--acme-rule); background-color: var(--acme-card); color: var(--acme-ink); font-family: var(--ifm-font-family-base); font-size: 0.85rem; }
+/* The icon is a picture, so it can't follow the text colour. */
+html[data-theme="dark"] .navbar__search { --ifm-navbar-search-input-icon: url('data:image/svg+xml;utf8,<svg fill="white" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" height="16px" width="16px"><path d="M6.02945,10.20327a4.17382,4.17382,0,1,1,4.17382-4.17382A4.15609,4.15609,0,0,1,6.02945,10.20327Zm9.69195,4.2199L10.8989,9.59979A5.88021,5.88021,0,0,0,12.058,6.02856,6.00467,6.00467,0,1,0,9.59979,10.8989l4.82338,4.82338a.89729.89729,0,0,0,1.29912,0,.89749.89749,0,0,0-.00087-1.29909Z" /></svg>'); }
+.navbar .navbar__search [class*="dropdownMenu"] { border: var(--acme-rule); border-radius: var(--acme-radius); }
+.navbar .navbar__search [class*="dropdownMenu"] [class*="suggestion"] { border-radius: var(--acme-radius); }
 
 .footer { border-top: var(--acme-divider); padding: 0; }
 .footer > .container { max-width: none; padding: 0 clamp(0.25rem, 3vw, 2.5rem); }

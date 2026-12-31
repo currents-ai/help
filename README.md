@@ -23,6 +23,8 @@ Read [STYLE.md](STYLE.md) first. `docs-release.json` names the last ACME.BOT rel
 
 **In any `.md` page:** `### 1. Title` becomes a numbered step. A list of `- **Time:** ...` items right after the first paragraph becomes a summary box. `<SectionCards />` lists the section's pages.
 
+**Search** is built into the site, and new pages are added to it at each build. It finds nothing under `npm start`; to try it, run `npm run build` and `npm run serve`.
+
 If a new file in `src/theme/` has no effect, run `npm run clear` and restart.
 
 -------

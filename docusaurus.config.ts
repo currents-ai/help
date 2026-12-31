@@ -56,7 +56,7 @@ const config: Config = {
         sitemap: {
           //changefreq: 'weekly',
           priority: 0.5,
-          ignorePatterns: ["/tags/**", "/help/blog/**", "/help/markdown-page"],
+          ignorePatterns: ["/tags/**", "/help/blog/**", "/help/markdown-page", "/help/search"],
           filename: "sitemap.xml",
         },
         gtag: {
@@ -93,12 +93,24 @@ const config: Config = {
     },
   ],
 
+  themes: [
+    [
+      // Search: the build writes an index of every section, and the browser searches it.
+      // Pinned in package.json: newer versions fail on Docusaurus 3.0.0, and newer versions
+      // of cheerio, which it uses, need Node 20 while the GitHub workflows run Node 18.
+      "@easyops-cn/docusaurus-search-local",
+      {
+        docsDir: sections.map((section) => section.folder),
+        docsRouteBasePath: sections.map((section) => section.path),
+        indexBlog: false,
+        hashed: "filename",
+      },
+    ],
+  ],
+
   themeConfig: {
     // Replace with your project's social card
     image: "img/acme-og.png",
-    metadata: [
-      { name: "algolia-site-verification", content: "FB616763799BBAC4" },
-    ],
     navbar: {
       title: "",
       logo: {
@@ -165,29 +177,6 @@ const config: Config = {
     prism: {
       theme: prismThemes.github,
       darkTheme: prismThemes.dracula,
-    },
-    algolia: {
-      appId: "2NTE2W1V9G", // The application ID provided by Algolia
-      apiKey: "cb1e7480aa19f89412b67973b7dac563", // Public API key: it is safe to commit it
-      indexName: "acme-docs",
-      contextualSearch: true, // Optional: see doc section below
-
-      // Optional: Specify domains where the navigation should occur through window.location instead on history.push. Useful when our Algolia config crawls multiple documentation sites and we want to navigate with window.location.href to them.
-      externalUrlRegex: "external\\.com|domain\\.com",
-
-      // Optional: Replace parts of the item URLs from Algolia. Useful when using the same search index for multiple deployments using a different baseUrl. You can use regexp or string in the `from` param. For example: localhost:3000 vs myCompany.com/docs
-      replaceSearchResultPathname: {
-        from: "/help/", // or as RegExp: /\/help\//
-        to: "/",
-      },
-
-      // Optional: Algolia search parameters
-      searchParameters: {},
-
-      // Optional: path for search page that enabled by default (`false` to disable it)
-      searchPagePath: false, //'search',
-
-      //... other Algolia params
     },
   } satisfies Preset.ThemeConfig,
 };

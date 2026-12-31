@@ -19,9 +19,9 @@ const STEPS = [
   ["Name it and save", "Your site shows up in the Connectors list, ready to publish to."],
 ];
 
-// The search window belongs to the top menu's button, so this opens that one.
+// The search box is in the top menu, so this puts the cursor there.
 function openSearch() {
-  document.querySelector<HTMLButtonElement>(".navbar .DocSearch-Button")?.click();
+  document.querySelector<HTMLInputElement>(".navbar .navbar__search-input")?.focus();
 }
 
 export default function Index() {

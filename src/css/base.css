@@ -43,7 +43,6 @@ html:root {
   --ifm-breadcrumb-color-active: var(--acme-ink);
   --ifm-breadcrumb-item-background-active: transparent;
   --docusaurus-highlighted-code-line-bg: rgba(127, 127, 127, 0.25);
-  --docsearch-searchbox-background: var(--acme-card);
 }
 
 h1, h2, h3 { letter-spacing: var(--acme-heading-tracking); text-wrap: balance; }
