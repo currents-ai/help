@@ -1,6 +1,11 @@
 import { themes as prismThemes } from "prism-react-renderer";
 import type { Config } from "@docusaurus/types";
 import type * as Preset from "@docusaurus/preset-classic";
+import { sections } from "./sections";
+
+// The preset builds the main section; each other one is a docs plugin of its own.
+const mainSection = sections.find((section) => section.id === "default");
+const otherSections = sections.filter((section) => section !== mainSection);
 
 const config: Config = {
   title: "Acme Bot Documentation",
@@ -35,8 +40,8 @@ const config: Config = {
       "classic",
       {
         docs: {
-          path: "help",
-          routeBasePath: "/",
+          path: mainSection.folder,
+          routeBasePath: mainSection.path,
           sidebarPath: "./sidebars.ts",
           // Please change this to your repo.
           // Remove this to remove the "edit this page" links.
@@ -51,7 +56,7 @@ const config: Config = {
         sitemap: {
           //changefreq: 'weekly',
           priority: 0.5,
-          ignorePatterns: ["/tags/**", "/help/blog/**", "/help/markdown-page"],
+          ignorePatterns: ["/tags/**", "/help/blog/**", "/help/markdown-page", "/help/search"],
           filename: "sitemap.xml",
         },
         gtag: {
@@ -66,6 +71,15 @@ const config: Config = {
   ],
 
   plugins: [
+    ...otherSections.map((section) => [
+      "@docusaurus/plugin-content-docs",
+      {
+        id: section.id,
+        path: section.folder,
+        routeBasePath: section.path,
+        sidebarPath: "./sidebars.ts",
+      },
+    ]),
     async function myPlugin(context, options) {
       return {
         name: "docusaurus-tailwindcss",
@@ -79,92 +93,90 @@ const config: Config = {
     },
   ],
 
+  themes: [
+    [
+      // Search: the build writes an index of every section, and the browser searches it.
+      // Pinned in package.json: newer versions fail on Docusaurus 3.0.0, and newer versions
+      // of cheerio, which it uses, need Node 20 while the GitHub workflows run Node 18.
+      "@easyops-cn/docusaurus-search-local",
+      {
+        docsDir: sections.map((section) => section.folder),
+        docsRouteBasePath: sections.map((section) => section.path),
+        indexBlog: false,
+        hashed: "filename",
+      },
+    ],
+  ],
+
   themeConfig: {
     // Replace with your project's social card
     image: "img/acme-og.png",
-    metadata: [
-      { name: "algolia-site-verification", content: "FB616763799BBAC4" },
-    ],
     navbar: {
       title: "",
       logo: {
         alt: "Acme Bot Logo",
         src: "img/logo.svg",
+        srcDark: "img/logo-white.svg",
         href: "https://acme.bot",
         target: "_self",
       },
+      items: [
+        ...sections.map((section) => ({
+          type: "docSidebar",
+          docsPluginId: section.id,
+          sidebarId: "docs",
+          label: section.label,
+          position: "left" as const,
+        })),
+        {
+          href: "https://acme.bot/login",
+          label: "Login",
+          position: "right",
+          target: "_self",
+          className: "navbar-login",
+        },
+        {
+          href: "https://acme.bot/login?signup=true",
+          label: "Sign up",
+          position: "right",
+          target: "_self",
+          className: "navbar-signup",
+        },
+      ],
     },
     footer: {
-      //style: 'dark',
-      //links: [
-      //  {
-      //    title: 'Docs',
-      //    items: [
-      //      {
-      //        label: 'Tutorial',
-      //        to: '/docs/intro',
-      //      },
-      //    ],
-      //  },
-      //  {
-      //    title: 'Community',
-      //    items: [
-      //      {
-      //        label: 'Stack Overflow',
-      //        href: 'https://stackoverflow.com/questions/tagged/docusaurus',
-      //      },
-      //      {
-      //        label: 'Discord',
-      //        href: 'https://discordapp.com/invite/docusaurus',
-      //      },
-      //      {
-      //        label: 'Twitter',
-      //        href: 'https://twitter.com/docusaurus',
-      //      },
-      //    ],
-      //  },
-      //  {
-      //    title: 'More',
-      //    items: [
-      //      {
-      //        label: 'Blog',
-      //        to: '/blog',
-      //      },
-      //      {
-      //        label: 'GitHub',
-      //        href: 'https://github.com/facebook/docusaurus',
-      //      },
-      //    ],
-      //  },
-      //],
+      links: [
+        {
+          title: "Docs",
+          items: [
+            { label: "Connectors", to: "/connectors" },
+            { label: "Users and permissions", to: "/users-and-permission" },
+            ...otherSections.map((section) => ({ label: section.label, to: `/${section.path}` })),
+          ],
+        },
+        {
+          title: "Product",
+          items: [
+            { label: "ACME.BOT", href: "https://acme.bot", target: "_self" },
+            { label: "Pricing", href: "https://acme.bot/pricing", target: "_self" },
+            { label: "Free tools", href: "https://acme.bot/tools", target: "_self" },
+            { label: "Blog", href: "https://acme.bot/blog", target: "_self" },
+          ],
+        },
+        {
+          title: "Get help",
+          items: [
+            { label: "Contact", href: "https://acme.bot/contact", target: "_self" },
+            { label: "human@acme.bot", href: "mailto:human@acme.bot" },
+            { label: "Discord", href: "https://discord.gg/3mCqnPcz6M" },
+          ],
+        },
+      ],
       copyright: `Copyright © ${new Date().getFullYear()} FreeText AI Pte. Ltd. All rights reserved.`,
     },
     prism: {
       theme: prismThemes.github,
       darkTheme: prismThemes.dracula,
-    },
-    algolia: {
-      appId: "2NTE2W1V9G", // The application ID provided by Algolia
-      apiKey: "cb1e7480aa19f89412b67973b7dac563", // Public API key: it is safe to commit it
-      indexName: "acme-docs",
-      contextualSearch: true, // Optional: see doc section below
-
-      // Optional: Specify domains where the navigation should occur through window.location instead on history.push. Useful when our Algolia config crawls multiple documentation sites and we want to navigate with window.location.href to them.
-      externalUrlRegex: "external\\.com|domain\\.com",
-
-      // Optional: Replace parts of the item URLs from Algolia. Useful when using the same search index for multiple deployments using a different baseUrl. You can use regexp or string in the `from` param. For example: localhost:3000 vs myCompany.com/docs
-      replaceSearchResultPathname: {
-        from: "/help/", // or as RegExp: /\/help\//
-        to: "/",
-      },
-
-      // Optional: Algolia search parameters
-      searchParameters: {},
-
-      // Optional: path for search page that enabled by default (`false` to disable it)
-      searchPagePath: false, //'search',
-
-      //... other Algolia params
     },
   } satisfies Preset.ThemeConfig,
 };

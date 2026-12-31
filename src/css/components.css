@@ -1,0 +1,44 @@
+/* Blocks used inside articles: cards, buttons, walkthrough steps. */
+
+/* Cards on section and folder pages */
+.doc-cells { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin: 2rem 0; }
+.doc-cells > article { max-width: none; padding: 0; margin: 0 !important; }
+.doc-cell { position: relative; display: flex; flex-direction: column; gap: 0.35rem; height: 100%; padding: 1.4rem 3.2rem 1.4rem 1.4rem; border: var(--acme-rule); border-radius: var(--acme-radius); background: var(--acme-card); color: var(--acme-ink); }
+.doc-cell strong { font-size: 1.1rem; font-weight: 800; letter-spacing: -0.02em; }
+.doc-cell span { color: var(--acme-ink-soft); font-size: 0.87rem; }
+.doc-cell .cell-arrow { top: 1.2rem; right: 1.3rem; }
+.doc-cell:hover, .home-card:hover { background: var(--acme-selected); color: var(--acme-selected-ink); text-decoration: none; }
+.doc-cell:hover *, .home-card:hover * { color: inherit; }
+.cell-arrow { position: absolute; font-size: 1.3rem !important; font-weight: 700; transition: transform 0.15s; }
+a:hover > .cell-arrow { transform: translateX(4px); }
+
+.acme-button {
+  display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.7rem 1.4rem;
+  border: var(--acme-rule); border-radius: 999px;
+  background: var(--acme-button); color: var(--acme-button-ink); font-weight: 700;
+}
+.markdown a.acme-button:hover, .acme-button:hover { background: var(--acme-pop); border-color: var(--acme-pop); color: var(--acme-paper); text-decoration: none; }
+
+/* Walkthrough: summary box under the title */
+.walkthrough-intro { display: grid; grid-template-columns: 1fr auto; gap: 1rem 2rem; align-items: center; border: var(--acme-rule); border-radius: var(--acme-radius); background: var(--acme-card); padding: 1.25rem 1.5rem; margin: 1.5rem 0 2.5rem; }
+.walkthrough-intro dl { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; margin: 0; }
+.walkthrough-intro dt { color: var(--acme-ink-soft); font-size: 0.8rem; font-weight: 500; }
+.walkthrough-intro dd { margin: 0; font-weight: 700; }
+
+/* Walkthrough: each ## heading inside <Steps> becomes a numbered step */
+.steps { counter-reset: step; position: relative; padding-left: 3.75rem; margin: 2rem 0; }
+.steps::before { content: ""; position: absolute; left: 1.2rem; top: 0.5rem; bottom: 0; border-left: var(--acme-rule); }
+.steps > h2 { counter-increment: step; position: relative; font-size: 1.25rem; line-height: 1.5; margin: 3rem 0 0.75rem; }
+.steps > h2:first-child { margin-top: 0; }
+.steps > h2::before {
+  content: counter(step); position: absolute; left: -3.75rem; top: -0.3rem;
+  width: 2.4rem; height: 2.4rem; display: grid; place-items: center; font-size: 1rem; letter-spacing: 0;
+  background: var(--acme-button); color: var(--acme-button-ink); border: var(--acme-rule); border-radius: 999px;
+}
+@media (max-width: 600px) {
+  .walkthrough-intro { grid-template-columns: 1fr; justify-items: start; }
+  .steps { padding-left: 0; }
+  .steps::before { display: none; }
+  .steps > h2 { padding-left: 3.1rem; }
+  .steps > h2::before { left: 0; }
+}

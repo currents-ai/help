@@ -2,6 +2,7 @@
 sidebar_position: 5
 slug: /framer-api-key
 title: Framer
+covers: [CONN-041, CONN-042, CONN-043, CONN-Q81C, CONN-044]
 ---
 # Connect your Framer site to ACME.BOT
 

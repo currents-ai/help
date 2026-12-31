@@ -1,0 +1,90 @@
+/* Home page: full-width sections split by rules, as on acme.bot */
+.home { --pad: clamp(1.25rem, 4vw, 3.5rem); }
+.home > * { border-bottom: var(--acme-rule); }
+.home > :last-child { border-bottom: 0; }
+.home h2 { font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.05; margin: 0.9rem 0 0; }
+
+.home-hero { display: grid; grid-template-columns: 1.15fr 1fr; }
+.home-hero__text { display: flex; flex-direction: column; gap: 1.5rem; justify-content: center; padding: clamp(3rem, 7vw, 6.5rem) var(--pad); }
+.home-hero h1 { font-size: clamp(2.7rem, 6.2vw, 5.2rem); line-height: 0.98; margin: 0; }
+.home-hero h1 em { font-style: normal; color: var(--acme-pop); }
+.home-hero .lead { font-size: 1.2rem; max-width: 30rem; }
+.home-hero__art { position: relative; display: grid; place-items: center; min-height: 20rem; overflow: hidden; background: #000; border-left: var(--acme-rule); }
+.home-hero__art img { position: relative; width: clamp(9rem, 17vw, 15rem); height: auto; }
+.starburst { position: absolute; inset: 0; width: 100%; height: 100%; }
+@media (prefers-reduced-motion: no-preference) {
+  .starburst line { animation: starburst 14s linear infinite; }
+  @keyframes starburst { to { stroke-dashoffset: -400; } }
+}
+
+.home-search {
+  display: flex; align-items: center; gap: 0.75rem; width: 100%; max-width: 34rem; padding: 0.4rem 0.4rem 0.4rem 1.4rem;
+  border: 1px solid var(--acme-link); border-radius: 999px; background: var(--acme-card); color: var(--acme-ink-soft);
+  font: inherit; text-align: left; cursor: pointer; box-shadow: 0 14px 28px -14px var(--acme-link);
+}
+.home-search svg { width: 1.25rem; flex: none; color: var(--acme-link); }
+.home-search b { margin-left: auto; padding: 0.65rem 1.4rem; border-radius: 999px; background: var(--acme-button); color: var(--acme-button-ink); }
+.home-search:hover b { background: var(--acme-pop); color: var(--acme-paper); }
+
+.home-platforms { display: grid; grid-template-columns: 1.5fr repeat(5, 1fr); }
+.home-platforms > * { display: flex; align-items: center; justify-content: center; gap: 0.7rem; padding: 1.6rem 0.75rem; }
+.home-platforms .eyebrow { justify-content: flex-start; padding-left: var(--pad); }
+.home-platforms a { border-left: var(--acme-rule); color: var(--acme-ink); font-weight: 700; }
+.home-platforms a:hover { background: var(--acme-hover); color: var(--acme-pop); text-decoration: none; }
+.home-platforms img { width: 1.75rem; height: 1.75rem; object-fit: contain; }
+html[data-theme="dark"] .home-platforms img { filter: brightness(0) invert(1); }
+
+.home-heading { display: grid; grid-template-columns: 1.3fr 1fr; gap: 1.5rem 3rem; align-items: end; padding: clamp(3rem, 6vw, 5rem) var(--pad) 2.5rem; }
+.home-heading a { font-weight: 700; white-space: nowrap; }
+.home-heading a:hover { color: var(--acme-pop); }
+
+/* Cells draw their right and bottom rules; the overlap hides the outer ones, so any number of cards fits. */
+.home-sections { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); overflow: hidden; border-top: var(--acme-rule); }
+.home-card { position: relative; display: flex; flex-direction: column; gap: 0.5rem; min-height: 19rem; padding: 1.75rem; margin: 0 -2px -2px 0; border: solid var(--acme-line); border-width: 0 1.5px 1.5px 0; color: var(--acme-ink); }
+.home-card svg { width: 3rem; height: 3rem; margin-left: -0.35rem; color: var(--acme-link); }
+.home-card small { margin-top: auto; color: var(--acme-ink-soft); letter-spacing: 0.06em; }
+.home-card strong { font-size: 1.45rem; font-weight: 800; line-height: 1.1; letter-spacing: -0.035em; }
+.home-card span { color: var(--acme-ink-soft); font-size: 0.93rem; }
+.home-card .cell-arrow { top: 1.6rem; right: 1.6rem; }
+/* A section with its own theme: its card is filled with that theme's button colour */
+.home-card--filled { background: var(--acme-button); }
+.home-card.home-card--filled, .home-card.home-card--filled * { color: var(--acme-button-ink); }
+
+.home-steps { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; padding: 0; list-style: none; border-top: var(--acme-rule); }
+.home-steps li { padding: 2rem var(--pad) 2.5rem; border-left: var(--acme-rule); }
+.home-steps li:first-child { border-left: 0; }
+.home-steps__number { color: var(--acme-link); font-size: 4.5rem; font-weight: 800; line-height: 1; letter-spacing: -0.04em; }
+.home-steps h3 { margin: 1rem 0 0.5rem; }
+.home-steps p { margin: 0; color: var(--acme-ink-soft); }
+
+/* Black on a light page, white on a dark one */
+.home-band { display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding: clamp(3rem, 7vw, 6rem) var(--pad); background: var(--acme-ink); color: var(--acme-paper); }
+.home-band h2 { color: inherit; font-size: clamp(2.3rem, 5vw, 4.2rem); line-height: 1; margin: 0 0 1rem; }
+.home-band p { font-size: 1.1rem; margin: 0 0 1.75rem; }
+.home-band .acme-button { background: var(--acme-paper); color: var(--acme-ink); }
+.home-band .acme-button:hover { background: #b8358c; border-color: #b8358c; color: #fff; }
+.home-band img { flex: none; width: clamp(7rem, 15vw, 13rem); height: auto; }
+
+@media (max-width: 996px) {
+  .home-hero, .home-heading { grid-template-columns: 1fr; }
+  .home-hero__art { border-left: 0; border-top: var(--acme-rule); min-height: 16rem; }
+  .home-platforms { grid-template-columns: repeat(5, 1fr); }
+  .home-platforms .eyebrow { grid-column: 1 / -1; padding-block: 1rem; border-bottom: var(--acme-rule); }
+  .home-platforms .eyebrow + a { border-left: 0; }
+  .home-sections { grid-template-columns: 1fr 1fr; }
+  .home-card { min-height: 14rem; }
+}
+@media (max-width: 600px) {
+  .home-platforms { grid-template-columns: 1fr 1fr; }
+  .home-platforms a { justify-content: flex-start; padding: 1.1rem var(--pad); }
+  .home-platforms a:nth-of-type(odd) { border-left: 0; }
+  .home-platforms a:nth-of-type(n + 3) { border-top: var(--acme-rule); }
+  .home-platforms a:last-child { grid-column: 1 / -1; }
+  .home-sections, .home-steps, .doc-cells { grid-template-columns: 1fr; }
+  .home-card { min-height: 0; }
+  .home-steps li + li { border-top: var(--acme-rule); }
+  .home-card small { margin-top: 1rem; }
+  .home-steps li { border-left: 0; }
+  .home-band { flex-direction: column-reverse; align-items: flex-start; }
+  .step-heading__number { font-size: 2.6rem; }
+}

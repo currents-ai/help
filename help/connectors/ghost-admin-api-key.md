@@ -2,6 +2,7 @@
 sidebar_position: 3
 slug: /ghost-admin-api-key
 title: Ghost
+covers: [CONN-003, CONN-012]
 ---
 # Connect your Ghost site to ACME.BOT
 

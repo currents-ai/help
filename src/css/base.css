@@ -1,0 +1,55 @@
+/* Shared by every page. Colours, fonts and corners come from themes/. */
+
+/* Docusaurus's own settings, pointed at the brand. */
+html:root {
+  --ifm-font-family-base: var(--acme-font-body);
+  --ifm-font-family-monospace: var(--acme-font-code);
+  --ifm-heading-font-family: var(--acme-font-heading);
+  --ifm-font-size-base: 15px;
+  --ifm-line-height-base: 1.7;
+  --ifm-heading-font-weight: var(--acme-heading-weight);
+  --ifm-heading-color: var(--acme-ink);
+  --ifm-h1-font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+  --ifm-h2-font-size: 1.6rem;
+  --ifm-h3-font-size: 1.2rem;
+  --ifm-code-font-size: 95%;
+  --ifm-container-width: 1280px;
+  --ifm-global-radius: var(--acme-radius);
+  --ifm-code-border-radius: var(--acme-radius);
+
+  --ifm-background-color: var(--acme-paper);
+  --ifm-background-surface-color: var(--acme-paper);
+  --ifm-font-color-base: var(--acme-ink);
+  --ifm-color-primary: var(--acme-link);
+  --ifm-color-primary-dark: var(--acme-link);
+  --ifm-color-primary-darker: var(--acme-link);
+  --ifm-color-primary-darkest: var(--acme-link);
+  --ifm-color-primary-light: var(--acme-link);
+  --ifm-color-primary-lighter: var(--acme-link);
+  --ifm-color-primary-lightest: var(--acme-link);
+
+  --ifm-navbar-background-color: var(--acme-paper);
+  --ifm-navbar-shadow: none;
+  --ifm-navbar-height: 4.5rem;
+  --ifm-navbar-link-color: var(--acme-ink);
+  --ifm-navbar-link-hover-color: var(--acme-pop);
+  --ifm-footer-background-color: var(--acme-paper);
+  --ifm-menu-color: var(--acme-ink-soft);
+  --ifm-menu-color-active: var(--acme-ink);
+  --ifm-menu-color-background-hover: var(--acme-hover);
+  --ifm-menu-color-background-active: var(--acme-hover);
+  --ifm-toc-border-color: var(--acme-line-soft);
+  --ifm-pagination-nav-border-radius: var(--acme-radius);
+  --ifm-breadcrumb-color-active: var(--acme-ink);
+  --ifm-breadcrumb-item-background-active: transparent;
+  --docusaurus-highlighted-code-line-bg: rgba(127, 127, 127, 0.25);
+}
+
+h1, h2, h3 { letter-spacing: var(--acme-heading-tracking); text-wrap: balance; }
+::selection { background: color-mix(in srgb, var(--acme-pop) 25%, transparent); }
+:focus-visible { outline: 2px solid var(--acme-pop); outline-offset: 2px; }
+
+/* Small label above a heading, with a short rule before it */
+.eyebrow { display: flex; align-items: center; gap: 0.65rem; margin: 0; color: var(--acme-link); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; }
+.eyebrow::before { content: ""; width: 22px; border-top: 1.5px solid; }
+.lead { color: var(--acme-ink-soft); font-size: 1.1rem; margin: 0; }

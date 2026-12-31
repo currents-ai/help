@@ -1,0 +1,10 @@
+{
+  "label": "Getting started",
+  "position": 1,
+  "collapsed": false,
+  "link": {
+    "type": "generated-index",
+    "slug": "/getting-started",
+    "description": "Set up ACME.BOT for your website."
+  }
+}

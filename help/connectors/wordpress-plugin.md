@@ -1,64 +1,75 @@
 ---
 sidebar_position: 2
 slug: /wordpress-plugin
-title: Wordpress Plugin
+title: WordPress Plugin
+description: Connect your WordPress site to ACME.BOT with the ACME.BOT plugin.
+covers: [CONN-007]
 ---
 
-# Connect Your WordPress Site via Plugin
+# Connect your WordPress site with the plugin
 
-This guide provides a step-by-step walkthrough for connecting your WordPress website to the platform using the dedicated ACME.BOT WordPress plugin. This method streamlines the authentication process and allows seamless content publishing directly to your site.
+Install the ACME.BOT plugin on your site and link it to your account, so your posts can go straight to your blog.
 
-### 1. Navigate to Connectors
+- **Time:** about 5 minutes
+- **You need:** an ACME.BOT account, and a WordPress login that can install plugins
+- **You end up with:** your site in the Connectors list, ready to publish to
 
-From the main dashboard, expand the **Resources** tab in the left-hand navigation menu. Click on the **Connectors** link to proceed.
+If you can't install plugins on your site, [use an application password](/wordpress-application-password) instead.
 
-![Navigate to Connectors](/img/help/connectors/wordpress-plugin/step-1.png)
+## Start in ACME.BOT
 
-### 2. Create a New Connector
+### 1. Create a connector
 
-On the Connectors page, click the **+ Create Connector** button located in the top-right corner to begin the setup process.
+In the left menu, click **Connectors**. At the top right, click **Create Connector**.
 
-![Create a New Connector](/img/help/connectors/wordpress-plugin/step-2.png)
+### 2. Choose WordPress Plugin
 
-### 3. Select Connector Type
+Under **Connector Type**, choose **WordPress Plugin**, then click **Next**.
 
-From the "Connect Your Blogging Platform" screen, click the dropdown menu and select **Connector Wordpress Plugin** from the list of available options. Click **Next** to continue.
+![The Connector Type form with WordPress Plugin chosen](/img/help/connect-wordpress/type.png)
 
-![Select Connector Type](/img/help/connectors/wordpress-plugin/step-3.png)
+### 3. Enter your site's address
 
-### 4. Enter Your Website URL
+Type the address of your site under **Website**, then click **Install Plugin in Wordpress**. Your site's plugin page opens. Log in to WordPress if it asks.
 
-Enter the full URL of your WordPress website into the "Website" field. Click the **Install Plugin in Wordpress** button, which will open the official plugin page in a new browser tab.
+![The Website field, with the Install Plugin in Wordpress button](/img/help/connect-wordpress/website.png)
 
-![Enter Your Website URL](/img/help/connectors/wordpress-plugin/step-4.png)
+## Continue in WordPress
 
-### 5. Install the Plugin
+### 4. Install the plugin
 
-In the new tab displaying the WordPress plugin page, click the **Install Now** button to add the ACME.BOT plugin to your website.
+Click **Install Now**. You may see a warning that the plugin hasn't been tested with your version of WordPress. We connected a site running WordPress 7.2 without problems.
 
-![Install the Plugin](/img/help/connectors/wordpress-plugin/step-5.png)
+![The plugin's page in WordPress, with the Install Now button](/img/help/connectors/wordpress-plugin/step-5.png)
 
-### 6. Activate the Plugin
+### 5. Activate it
 
-After the installation is complete, the button will change to **Activate**. Click it to enable the plugin on your WordPress site.
+When the button changes to **Activate**, click it.
 
-![Activate the Plugin](/img/help/connectors/wordpress-plugin/step-6.png)
+![The same page, with the Activate button](/img/help/connectors/wordpress-plugin/step-6.png)
 
-### 7. Initiate Connection from WordPress
+### 6. Connect it to your account
 
-You will be redirected to the plugin's settings page within your WordPress admin area. Click the **CONNECT TO ACME BOT** button to authorize the connection.
+The plugin's settings open. Click **CONNECT TO ACME BOT**. You go back to ACME.BOT. Log in if it asks.
 
-![Initiate Connection from WordPress](/img/help/connectors/wordpress-plugin/step-7.png)
+![The plugin's settings, with the CONNECT TO ACME BOT button](/img/help/connectors/wordpress-plugin/step-7.png)
 
-### 8. Name and Save the Connector
+## Finish in ACME.BOT
 
-After authorizing, you will be redirected back to the ACME.BOT platform. Enter a descriptive name for your new connection in the "Connector Name" field and click **Save Connector**.
+### 7. Name the connector and save it
 
-![Name and Save the Connector](/img/help/connectors/wordpress-plugin/step-8.png)
+Type a name you'll recognize under **Connector Name**, and click **Save Connector**.
 
-### 9. Confirm Connection
+Your site is now in the Connectors list.
 
-You will be taken back to the main Connectors page, where your newly created WordPress Plugin Connector will now be listed, confirming the connection is successful.
+## When it goes wrong
 
-![Confirm Connection](/img/help/connectors/wordpress-plugin/step-9.png)
+- **A page on wordpress.org opens instead of your site.** ACME.BOT couldn't reach your site. Check the address you typed. If it's right, search for the ACME.BOT plugin under **Plugins**, **Add New** in WordPress and install it there.
+- **"Sorry, you are not allowed to access this page."** Your WordPress login can't install plugins. Ask the site's administrator, or [use an application password](/wordpress-application-password).
+- **The button says Active and you can't click it.** The plugin is already installed. In WordPress, open **Settings**, **Acme Bot**, and click **CONNECT TO ACME BOT** or **RECONNECT TO ACME BOT**.
+- **ACME.BOT asks you to set up a content agent.** Your account is new. Enter your website and click **Create agent**. Then, in WordPress, open **Settings**, **Acme Bot**, and click **RECONNECT TO ACME BOT**.
+- **"Failed to validate the details. Please try again!"** Check that the plugin is active in WordPress, then start again from step 1.
 
+## What to do next
+
+[Write and publish a blog post](/walkthroughs/create-content/write-and-publish-a-post).

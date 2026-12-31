@@ -2,6 +2,7 @@
 sidebar_position: 4
 slug: /connectors/github
 title: GitHub
+covers: [CONN-004, CONN-013, CONN-038, CONN-039]
 ---
 # Connect a GitHub repository to ACME.BOT
 
