@@ -10,7 +10,7 @@ Your agent writes the post. You choose the topic, answer a few questions so it s
 - **You need:** an ACME.BOT account with an agent, and [a connected site](/connectors) to publish to
 - **You end up with:** a post on your site
 
-Most of the time is waiting: the agent takes 10 to 20 minutes to write. Writing a post uses credits. The number you have left is at the bottom of the left menu.
+Most of the time is waiting: the agent takes 10 to 20 minutes to write. Writing a post uses credits: a post of about 2,100 words used 40 when we tested this guide. The number you have left is at the bottom of the left menu.
 
 ## Before you start
 
@@ -48,7 +48,11 @@ Click **Send**. You can leave the page while the agent works. To come back to th
 
 ### 4. Answer the questions
 
-The agent asks up to three short questions about your experience. Answer in the chat. Real stories and opinions are what make the post yours, but you can skip any question.
+The agent asks up to three short questions about your experience. Answer in the chat. Real stories and opinions are what make the post yours. To skip a question, reply `Skip`.
+
+It may first ask how to credit your quotes. Give the name to use, or say you don't want to be quoted.
+
+The line above the chat box shows how long the agent waits for you. After that, it writes the post from the answers it has.
 
 ![The agent's first interview question in the chat](/img/help/write-a-post/interview.png)
 
@@ -56,9 +60,9 @@ The agent asks up to three short questions about your experience. Answer in the 
 
 ### 5. Open the draft
 
-When the draft is ready, the agent says so in the chat and waits for your approval. Click the **Open** button under its message.
+When the draft is ready, the agent says so in the chat and waits for your approval. Above the chat box, click **Open document**. The draft opens in a new tab.
 
-![The agent's message that the draft is ready and waiting for approval](/img/help/write-a-post/approve.png)
+![The agent's message that the draft is ready, with the Open document and Approve buttons under it](/img/help/write-a-post/approve.png)
 
 ### 6. Read and edit it
 
@@ -67,14 +71,14 @@ Change the text as you would in any document. It saves as you type.
 ![A post open in the editor, with its sources on the right](/img/help/write-a-post/editor.png)
 
 - **Research** lists the sources the post links to. Check the facts that matter.
-- **SEO** has the title and description that search engines show.
+- **SEO** starts with a yellow box when the agent has notes on the draft. Look for claims "not checked against a source", and check those yourself. Below it are the title and description that search engines show.
 - For bigger changes, ask in the chat: `Make the introduction shorter`.
 
 ## Publish it
 
 ### 7. Approve the draft
 
-Go back to the chat and reply `approve`. The agent publishes the post to the site chosen in **Settings**, **Publishing**, then replies with a **View published post** button.
+Go back to the chat and click **Approve** above the chat box, or reply `approve`. The agent publishes the post to the site chosen in **Settings**, **Publishing**, then replies with a **View published post** button.
 
 To publish it yourself instead, click **Publish** at the top of the editor. Under **Publish**, choose your site, then click **Publish new blog.**
 
